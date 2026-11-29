@@ -41,7 +41,7 @@ When you’re done using KeePass and decide to exit the application, a final tri
 
 <p>4) Configure required KeePass triggers, go to <i>Tools</i> > <i>Triggers</i>...</p>
 
-<p>4.1) Export database on save
+<p>4.1) <b>Export database on save</b>
   <pre>
 - <b>Properties</b>
   - <i>Name</i>: Export database on save
@@ -57,7 +57,7 @@ When you’re done using KeePass and decide to exit the application, a final tri
   <span style="font-size:smaller;color:#999;"><i><sup>(1)</sup>Location where temp .kdbx file to be saved</i></span>
 </p>
 
-<p>4.2) Store database file on remote location
+<p>4.2) <b>Export database file to a remote location</b>
   <pre>
 - <b>Properties</b>
   - <i>Name</i>: Store database file on remote location
@@ -91,7 +91,34 @@ Note: Set line endings to "LF" in Linux, not "CRLF"</i>
   </span>
 </p>
 
-<p>4.3) Delete temp file/s on exit
+<p>4.3) <b>Delete temp file after last upload</b> - The temporary .kdbx file is deleted as soon as all uploads are complete
+  <pre>
+- <b>Properties</b>
+  - <i>Name</i>: Delete temp file after last upload
+  - <i>Enabled</i>: true
+  - <i>Initially on</i>: true
+- <b>Events</b>
+  - <i>Event</i>: Saved database file
+- <b>Conditions</b> - not used
+- <b>Actions</b>
+  - <i>Action</i>: Execute command line / URL
+    - <i>File/URL</i>: %comspec%<sup>(1)</sup>
+    - <i>Arguments</i>: /c del "C:\tmp\directory\*.kdbx"<sup>(2)</sup>
+    - <i>Wait for exit</i>: true
+    - <i>Window style</i>: Hidden
+- <i>Action</i>: Show message box
+    - <i>Main instructio</i>n: Database "{DB_BASENAME}" temp file deleted after last upload
+    - <i>Icon</i>: None
+    - <i>Buttons</i>: OK
+    - <i>Default button</i>: Button 1
+    - <i>Action - Condition</i>: Button OK/Yes
+    - <i>Action</i>: None</pre>
+  <span style="font-size:smaller;color:#999;"><i><sup>(1)</sup>The command interpreter, which by default is cmd.exe in NT systems, and COMMAND.COM in DOS systems</i><br />
+  <i><sup>(2)</sup>Command to execute with required arguments</i>
+  </span>
+</p>
+
+<p>4.4) <b>Delete temp file/s on exit</b> - Fallback in case an upload script crashes or hangs mid-run and leaves a leftover .kdbx file in the temp folder
   <pre>
 - <b>Properties</b>
   - <i>Name</i>: Delete temp file/s on exit
