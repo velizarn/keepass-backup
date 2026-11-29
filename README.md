@@ -41,7 +41,7 @@ When you’re done using KeePass and decide to exit the application, a final tri
 
 <p>4) Configure required KeePass triggers, go to <i>Tools</i> > <i>Triggers</i>...</p>
 
-![Triggers list](/triggers.png)
+![Triggers list](/triggers_list.png)
 
 <p>4.1) <b>Export database on save</b>
   <pre>
