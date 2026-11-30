@@ -9,7 +9,7 @@ KeePass password manager installed, a command-line environment (Bash or PowerShe
 
 ## Overview
 
-KeePass is a popular way to manage passwords because your databas (.kdbx) is stoired offline, under your direct control, encrypted with military-grade algorithms. However, that high security introduces a critical vulnerability: human error and/or device failure.
+KeePass is a popular way to manage passwords because your database (.kdbx) is stoired offline, under your direct control, encrypted with military-grade algorithms. However, that high security introduces a critical vulnerability: human error and/or device failure.
 
 Relying on manual file copies or forgetting to back up your database to a secure off-site location can lead to total data loss if a hard drive fails, a phone resets, or a laptop is misplaced. While commercial password managers handle synchronization automatically, they require you to surrender your master keys to third-party cloud servers.
 
@@ -19,7 +19,7 @@ The DIY backup solution described here was built to bridge that gap. It gives yo
 
 ## Flow description
 
-When you open KeePass, the latest version of your database is retrieved from a WebDAV server (or any remote location). This ensures you’re are always working with the most up-to-date information, regardless of your location or the number of devices you utilize.
+When you open KeePass, the latest version of your database is retrieved from a WebDAV server (or any remote location). This ensures you're are always working with the most up-to-date information, regardless of your location or the number of devices you utilize.
 
 Then the main idea is then to use [KeePass triggers](https://keepass.info/help/v2/triggers.html), which allows you to automate actions based on specific events (such as _saving the database_ or _exiting the application_).
 
@@ -27,7 +27,11 @@ Whenever you save your database, automated triggers are executed to ensure that 
 
 Immediately after, the second trigger uploads this temporary copy to a designated location (WebDAV, SFTP, CDN, etc.). This step creates a secure backup of your database, providing an additional layer of protection by storing it in a different location.
 
-When you’re done using KeePass and decide to exit the application, a final trigger is activated. This trigger automatically deletes the provisional temporary file created during the save process, ensuring that no unnecessary copies of your sensitive data remain on the device.
+Once the last upload trigger has been completed, the next trigger is activated. This trigger automatically deletes the temporary file created during the save process, ensuring that no unnecessary copies of your sensitive data remain on the device.
+
+When you finish using KeePass and exit the application, a final cleanup trigger is executed. This trigger performs the same temporary file deletion as a fallback mechanism, ensuring that temporary backup files are removed even if an earlier cleanup operation did not complete successfully.
+
+The last trigger displays a monthly reminder (on a given date) to create a manual offline backup of your KeePass database, helping ensure that a recoverable copy is always available.
 
 ## How to use
 
@@ -75,7 +79,7 @@ When you’re done using KeePass and decide to exit the application, a final tri
     - <i>Wait for exit</i>: true
     - <i>Window style</i>: Maximized
   - <i>Action</i>: Show message box
-    - <i>Main instructio</i>n: Database {DB_BASENAME} stored on remote location
+    - <i>Main instruction</i>: Database {DB_BASENAME} stored on remote location
     - <i>Icon</i>: None
     - <i>Buttons</i>: OK
     - <i>Default button</i>: Button 1
@@ -88,8 +92,9 @@ When you’re done using KeePass and decide to exit the application, a final tri
 - API key<br />
 - API secret<br />
 - Remote folder where file will be uploaded (optional)<br />
-Note: Some sensitive data values are taken from the "Notes" field of a dedicated KeePass entry named for example "DO-NOT-DELETE-T1", ensuring that all credentials are securely stored within the KeePass database.<br />
-Note: Set line endings to "LF" in Linux, not "CRLF"</i>
+<u>Note</u>: Some sensitive data values are taken from the "Notes" field of a dedicated KeePass entry named for example "DO-NOT-DELETE-T1", ensuring that all credentials are securely stored within the KeePass database.<br />
+<u>Note</u>: Set line endings to "LF" in Linux, not "CRLF"<br />
+<u>Note</u>: You can also modify the upload script to add a timestamp to the file name for version control purposes.</i>
   </span>
 </p>
 
@@ -109,7 +114,7 @@ Note: Set line endings to "LF" in Linux, not "CRLF"</i>
     - <i>Wait for exit</i>: true
     - <i>Window style</i>: Hidden
 - <i>Action</i>: Show message box
-    - <i>Main instructio</i>n: Database "{DB_BASENAME}" temp file deleted after last upload
+    - <i>Main instruction</i>: Database "{DB_BASENAME}" temp file deleted after last upload
     - <i>Icon</i>: None
     - <i>Buttons</i>: OK
     - <i>Default button</i>: Button 1
@@ -140,6 +145,34 @@ Note: Set line endings to "LF" in Linux, not "CRLF"</i>
   </span>
 </p>
 
+<p>4.5) <b>Monthly backup reminder</b> - displays a monthly reminder (on a given date) to create a manual offline backup of your KeePass database
+  <pre>
+- <b>Properties</b>
+  - <i>Name</i>: Monthly backup reminder
+  - <i>Enabled</i>: true
+  - <i>Initially on</i>: true
+  - <i>Turn off after executing actions (run once)</i>: true
+- <b>Events</b>
+  - <i>Event</i>: Opened database file
+- <b>Conditions</b>
+  - <i>String</i>: {DT_DAY}
+  - <i>Value - Comparison</i>: Equals
+  - <i>Value</i>: 01
+- <i>Action</i>: Show message box
+    - <i>Main instruction</i>: Reminder: Create a manual offline backup of the database and store it in a secure location
+    - <i>Icon</i>: None
+    - <i>Buttons</i>: OK
+    - <i>Default button</i>: Button 1
+    - <i>Action - Condition</i>: Button OK/Yes
+    - <i>Action</i>: None</pre>
+</p>
+
+> [!NOTE]
+> Keep a backup of your KeePass database in a separate location, ensuring you don't need credentials stored inside the KeePass database to access it.
+
+> [!NOTE]
+> If you ever need to restore from a fresh machine without local access to the script or trigger setup, you have to recreate the workflow, and remember the note above to keep a separate backup so you aren't locked out if credentials inside the database are needed.
+
 ## Useful KeePass configurations
 
 - Database settings (Select database file then go to _File_ > _Database Settings_)
@@ -156,12 +189,10 @@ Note: Set line endings to "LF" in Linux, not "CRLF"</i>
     - Clipboard auto-clear time (seconds; main entry list): e.g. 10
     - Clear clipboard when closing KeePass: checked
     - Do not store data in Windows clipboard: checked
-    - Prevent certain screen captures: checked
+    - Do not store data in Windows clipboard history: checked
+    - Prevent certain screen captures: checked (to disallow Screeshots and Captures)
 - Advancced
   - Limit to single instance: checked
-
-> [!NOTE]
-> Keep a backup of your KeePass database in a separate location, ensuring you don't need credentials stored inside the KeePass database to access it.
 
 ## Resources
 
