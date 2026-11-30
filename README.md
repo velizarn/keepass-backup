@@ -159,7 +159,7 @@ The last trigger displays a monthly reminder (on a given date) to create a manua
   - <i>Value - Comparison</i>: Equals
   - <i>Value</i>: 01
 - <i>Action</i>: Show message box
-    - <i>Main instruction</i>: Reminder: Create a manual offline backup of the database and store it in a secure location
+    - <i>Main instruction</i>: It's time to create a manual offline backup of the database
     - <i>Icon</i>: None
     - <i>Buttons</i>: OK
     - <i>Default button</i>: Button 1
@@ -179,7 +179,7 @@ The last trigger displays a monthly reminder (on a given date) to create a manua
   - Security
   - Compression: `GZip`
   - Recycle Bin
-    - Use a recycle bin: checked
+    - Use a recycle bin: `checked`
 - Advanced
   - Limit number of history items per entry: e.g. 2
   - Limit history size per entry (MB): e.g. 1<br />
@@ -187,12 +187,12 @@ The last trigger displays a monthly reminder (on a given date) to create a manua
 - KeePass configurations (_Tools_ > _Options_)
   - Security
     - Clipboard auto-clear time (seconds; main entry list): e.g. 10
-    - Clear clipboard when closing KeePass: checked
-    - Do not store data in Windows clipboard: checked
-    - Do not store data in Windows clipboard history: checked
+    - Clear clipboard when closing KeePass: `checked`
+    - Do not store data in Windows clipboard: `checked`
+    - Do not store data in Windows clipboard history: `checked`
     - Prevent certain screen captures: checked (to disallow Screeshots and Captures)
 - Advancced
-  - Limit to single instance: checked
+  - Limit to single instance: `checked`
 
 ## Resources
 
